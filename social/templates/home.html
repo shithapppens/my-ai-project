@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="intro"><div><p class="crumb">Главное меню</p><h1>Справочники</h1></div><form method="post" action="{{url_for('end')}}"><input type="hidden" name="token" value="{{token}}"><button class="light">Конец</button></form></div>
+<p class="lead">Откройте справочник для работы с записями. Для совместной печати отметьте до двух категорий.</p>
+<form action="{{url_for('select')}}" method="post"><input type="hidden" name="token" value="{{token}}">
+<div class="catalog">{% for k,cat in cats.items() %}<div class="catalog-row"><label class="check"><input aria-label="Отметить {{cat[0]}}" type="checkbox" name="marked" value="{{k}}" {% if k in marked %}checked{% endif %}></label><div class="catalog-name"><span class="code">{{k}}</span><a href="{{url_for('directory',key=k)}}">{{cat[0]}} {% if k in marked %}<b class="mark">**</b>{% endif %}</a></div><span class="count">Записей <b>{{counts[k]}}</b></span><a aria-label="Открыть {{cat[0]}}" class="open" href="{{url_for('directory',key=k)}}">Открыть →</a></div>{% endfor %}</div>
+<div class="actions"><button>Сохранить выбор</button>{% if marked %}<a class="light" href="{{url_for('options',key=marked[0])}}">Печать выбранных</a>{% endif %}</div></form>{% endblock %}

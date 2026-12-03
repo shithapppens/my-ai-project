@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<a class="crumb" href="{{url_for('home')}}">Главное меню</a><h1>{{cats[key][0]}}</h1>
+<nav class="toolbar" aria-label="Обработка справочника"><a href="{{url_for('add',key=key)}}">Дополнение</a><a href="{{url_for('choose_delete',key=key)}}">Удаление</a><a href="{{url_for('clear',key=key)}}">Очистка БД</a><a href="{{url_for('options',key=key)}}">Печать</a><a href="{{url_for('home')}}">Выход</a></nav>
+{% if remove %}<h2>Выберите запись для удаления</h2>{% endif %}
+<p class="count">Записей в списке <b>{{rows|length}}</b></p>
+<div class="scroll"><table><thead><tr>{% for f,label in fields.items() %}<th>{{(cats[key][1] ~ ', ' ~ cats[key][2]) if f=='SIZE' else label}}</th>{% endfor %}{% if remove %}<th></th>{% endif %}</tr></thead><tbody>{% for r in rows %}<tr>{% for f in fields %}<td>{{r[f]}}</td>{% endfor %}{% if remove %}<td><a href="{{url_for('delete',key=key,rid=r.ID)}}">Удалить</a></td>{% endif %}</tr>{% else %}<tr><td colspan="7">Подходящих записей нет.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
