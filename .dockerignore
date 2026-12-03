@@ -1,0 +1,9 @@
+*
+!app.py
+!requirements.txt
+!social/
+!social/**
+!sql/
+!sql/**
+**/__pycache__/
+

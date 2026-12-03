@@ -1,1 +1,16 @@
-{% extends "base.html" %}{% block body %}<a class="crumb" href="{{url_for('directory',key=key)}}">{{cats[key][0]}}</a><h1>Печать</h1><div class="panel"><h2>Состав отчёта</h2><p>{% for k in keys %}{{cats[k][0]}}{{' · ' if not loop.last}}{% endfor %}</p><form action="{{url_for('report',key=key)}}"><label class="option"><input type="checkbox" checked name="preview"> Просмотр перед печатью</label><label class="option"><input type="checkbox" name="numbers"> Печать номеров строк</label><div class="actions"><button>Сформировать отчёт</button><a class="light" href="{{url_for('export',key=key)}}">Скачать CSV</a></div></form></div>{% endblock %}
+{% extends "base.html" %}{% block body %}<a class="crumb" href="{{url_for('directory',key=key)}}">{{cats[key][0]}}</a>
+<h1>Печать</h1>
+<div class="panel">
+<h2>Состав отчёта</h2>
+<p>{% for k in keys %}{{cats[k][0]}}{{' · ' if not loop.last}}{% endfor %}</p>
+<form action="{{url_for('report',key=key)}}">
+<label class="option">
+<input type="checkbox" checked name="preview"> Просмотр перед печатью</label>
+<label class="option">
+<input type="checkbox" name="numbers"> Печать номеров строк</label>
+<div class="actions">
+<button>Сформировать отчёт</button><a class="light" href="{{url_for('export',key=key)}}">Скачать CSV</a>
+</div>
+</form>
+</div>
+{% endblock %}

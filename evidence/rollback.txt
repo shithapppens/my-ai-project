@@ -1,0 +1,6 @@
+Изолированная Git-копия приложения
+Правка: в параметрах запроса query.casefold() заменено на query.
+До отката: 1 / FAILED: test_search_unicode_and_literals
+Команда: git restore -- social/db.py
+После отката: 0 / OK: test_search_unicode_and_literals
+Содержимое модуля точно совпало с версией до эксперимента: True

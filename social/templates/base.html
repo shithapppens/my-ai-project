@@ -1,4 +1,18 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Социальные объекты{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
-<header class="mast"><div><a href="{{ url_for('home') }}"><span class="symbol" aria-hidden="true">▦</span> Социальные объекты</a><span class="mast-note">Информационно-справочная система</span></div></header>
-<main>{% for msg in get_flashed_messages() %}<p role="status" class="notice">{{msg}}</p>{% endfor %}
-{% block body %}{% endblock %}</main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Социальные объекты{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="mast">
+<div><a href="{{ url_for('home') }}"><span class="symbol" aria-hidden="true">▦</span> Социальные объекты</a><span class="mast-note">Информационно-справочная система</span>
+</div>
+</header>
+<main>{% for msg in get_flashed_messages() %}
+<p role="status" class="notice">{{msg}}</p>{% endfor %}
+{% block body %}{% endblock %}</main>
+</body>
+</html>

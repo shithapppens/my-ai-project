@@ -1,1 +1,11 @@
-{% extends "base.html" %}{% block body %}<a class="crumb" href="{{url_for('directory',key=key)}}">{{cats[key][0]}}</a><h1>{{'Удаление записи' if row else 'Очистка БД'}}</h1><form class="panel" method="post"><input type="hidden" name="token" value="{{token}}">{% if row %}<p>Удалить «{{row.NAME}}» по адресу {{row.ADRES}}?</p>{% else %}<p>Удалить все записи справочника «{{cats[key][0]}}»?</p>{% endif %}<div class="actions"><button class="danger">{{'Удалить запись' if row else 'Подтвердить очистку'}}</button><a class="light" href="{{url_for('directory',key=key)}}">Отмена</a></div></form>{% endblock %}
+{% extends "base.html" %}{% block body %}<a class="crumb" href="{{url_for('directory',key=key)}}">{{cats[key][0]}}</a>
+<h1>{{'Удаление записи' if row else 'Очистка БД'}}</h1>
+<form class="panel" method="post">
+<input type="hidden" name="token" value="{{token}}">{% if row %}
+<p>Удалить «{{row.NAME}}» по адресу {{row.ADRES}}?</p>{% else %}
+<p>Удалить все записи справочника «{{cats[key][0]}}»?</p>{% endif %}
+<div class="actions">
+<button class="danger">{{'Удалить запись' if row else 'Подтвердить очистку'}}</button><a class="light" href="{{url_for('directory',key=key)}}">Отмена</a>
+</div>
+</form>
+{% endblock %}
