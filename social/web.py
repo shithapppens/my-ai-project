@@ -1,8 +1,10 @@
 """Формы, переходы и формирование отчёта."""
 import os
 import secrets
+import csv
+import io
 from pathlib import Path
-from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from flask import Flask, Response, abort, flash, redirect, render_template, request, session, url_for
 from .db import CATEGORIES, FIELDS, close, connection, initialize, records, table
 
 
@@ -104,6 +106,18 @@ def create_app(database=None):
 
     def report_keys(key):
         return session.get("marked") or [key]
+
+    @app.get("/directory/<key>/export.csv")
+    def export(key):
+        stream = io.StringIO(newline="")
+        writer = csv.writer(stream, delimiter=";")
+        writer.writerow(["Категория", *FIELDS.values(), "Единица размера"])
+        for selected in report_keys(key):
+            for row in records(selected):
+                writer.writerow([CATEGORIES[selected][0], *[row[f] for f in FIELDS],
+                                 CATEGORIES[selected][2]])
+        return Response(stream.getvalue().encode("utf-8-sig"), mimetype="text/csv",
+                        headers={"Content-Disposition": "attachment; filename=social-objects.csv"})
 
     @app.get("/directory/<key>/print")
     def options(key):
