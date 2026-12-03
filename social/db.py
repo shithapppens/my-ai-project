@@ -51,6 +51,12 @@ def table(key):
     return key
 
 
-def records(key):
-    return connection().execute(f"SELECT * FROM {table(key)} ORDER BY ID").fetchall()
+def records(key, query=""):
+    sql = f"SELECT * FROM {table(key)}"
+    params = ()
+    if query:
+        # SQLite NOCASE не учитывает регистр кириллицы. Подстрока здесь буквальная.
+        sql += " WHERE instr(fold(NAME), ?) > 0 OR instr(fold(ADRES), ?) > 0"
+        params = (query.casefold(), query.casefold())
+    return connection().execute(sql + " ORDER BY ID", params).fetchall()
 

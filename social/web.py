@@ -53,7 +53,8 @@ def create_app(database=None):
 
     @app.get("/directory/<key>")
     def directory(key):
-        return render_template("directory.html", key=key, rows=records(key), remove=False)
+        query = request.args.get("q", "").strip()
+        return render_template("directory.html", key=key, rows=records(key, query), query=query, remove=False)
 
     @app.route("/directory/<key>/add", methods=["GET","POST"])
     def add(key):
