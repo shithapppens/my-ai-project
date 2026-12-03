@@ -243,7 +243,7 @@ td {
 .report table {
     table-layout:fixed;
 }
-.report table th:first-child:has(+th:nth-child(7)) {
+.report .numbered th:first-child {
     width:5%;
 }
 .report-summary {

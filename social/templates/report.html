@@ -14,7 +14,7 @@
 {% for k,rows in groups %}
 <section>
 <h2>{{cats[k][0]}}</h2>
-<table>
+<table{% if numbers %} class="numbered"{% endif %}>
 <thead>
 <tr>{% if numbers %}
 <th>№</th>{% endif %}{% for f,label in fields.items() %}

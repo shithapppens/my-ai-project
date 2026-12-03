@@ -1,6 +1,7 @@
 test_add_and_delete (test_registry.RegistryTests.test_add_and_delete) ... ok
 test_clear_is_scoped_and_persistent (test_registry.RegistryTests.test_clear_is_scoped_and_persistent) ... ok
 test_csv_contents (test_registry.RegistryTests.test_csv_contents) ... ok
+test_empty_section_in_paired_report (test_registry.RegistryTests.test_empty_section_in_paired_report) ... ok
 test_end_and_unknown_category (test_registry.RegistryTests.test_end_and_unknown_category) ... ok
 test_invalid_size_and_empty_name (test_registry.RegistryTests.test_invalid_size_and_empty_name) ... ok
 test_orders (test_registry.RegistryTests.test_orders) ... ok
@@ -10,6 +11,6 @@ test_seed_and_menu (test_registry.RegistryTests.test_seed_and_menu) ... ok
 test_selection_limit_and_clear_choice (test_registry.RegistryTests.test_selection_limit_and_clear_choice) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.150s
+Ran 11 tests in 0.187s
 
 OK

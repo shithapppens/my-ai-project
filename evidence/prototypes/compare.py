@@ -34,7 +34,13 @@ for model in ("sol", "astra"):
             excess = client.post("/directory/BAS/selection", data=dict(marked=["BAS","MAG","POLIK"],**token),follow_redirects=True)
             url = "/directory/BAS/print?preview=on&numbers=on"
             drop = "/directory/BAS/delete/1"
-        assert "**" in pair.get_data(as_text=True)
+        # Обе модели ставят отметку в ссылке навигации. Просто искать
+        # звёздочки нельзя: они встречаются и в поясняющем тексте Astra.
+        pair_html = pair.get_data(as_text=True)
+        for label in ("Бассейны", "Магазины"):
+            assert f">{label} **</a>" in pair_html
+        for label in ("Детские сады", "Поликлиники"):
+            assert f">{label} **</a>" not in pair_html
         assert "не более двух" in excess.get_data(as_text=True)
         page = client.get(url).get_data(as_text=True)
         both = all(k+"-test" in page for k in ("BAS","MAG"))

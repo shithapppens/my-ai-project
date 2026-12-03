@@ -86,6 +86,23 @@ class RegistryTests(unittest.TestCase):
                 self.assertIn("Бассейн «",page)
                 self.assertIn("Магазин «",page)
 
+    def test_empty_section_in_paired_report(self):
+        self.post("/selection", marked=["BAS", "MAG"])
+        self.post("/directory/BAS/clear")
+        for numbers in (False, True):
+            args = {"preview": "on"}
+            if numbers:
+                args["numbers"] = "on"
+            html = self.client.get("/directory/BAS/report", query_string=args).get_data(as_text=True)
+            pool, shops = html.split("<section>")[1:]
+            self.assertIn("В справочнике нет записей.", pool)
+            self.assertIn(f'colspan="{7 if numbers else 6}"', pool)
+            shop_rows = shops.split("<tbody>")[1].split("</tbody>")[0]
+            self.assertEqual(shop_rows.count("<tr>"), 20)
+            self.assertEqual('class="numbered"' in shops, numbers)
+        self.assertIn('colspan="6"', self.client.get("/directory/BAS").get_data(as_text=True))
+        self.assertIn('colspan="7"', self.client.get("/directory/BAS/delete").get_data(as_text=True))
+
     def test_csv_contents(self):
         self.post("/selection",marked=["DET_S","POLIK"])
         res=self.client.get("/directory/DET_S/export.csv")

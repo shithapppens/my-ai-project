@@ -25,7 +25,7 @@
 <td><a href="{{url_for('delete',key=key,rid=r.ID)}}">Удалить</a>
 </td>{% endif %}</tr>{% else %}
 <tr>
-<td colspan="7">Подходящих записей нет.</td>
+<td colspan="{{7 if remove else 6}}">Подходящих записей нет.</td>
 </tr>{% endfor %}</tbody>
 </table>
 </div>

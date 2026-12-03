@@ -1,2 +1,2 @@
-ID=f4e5cebfa8d0  IMAGE=social-objects:coursework  NAME=social-registry  PORTS=127.0.0.1:18089->8080/tcp  STATUS=Up 11 seconds
-running=true user=registry volume=social-data-x20 image=sha256:eb937c1344c7a23c2240aa3b53dd8a74fdb0ee6409cac9eb57138ef5b20367e2
+ID=79e4d6b973da  IMAGE=social-objects:coursework  NAME=social-registry-reviewed  PORTS=127.0.0.1:18089->8080/tcp  STATUS=Up 14 seconds
+running=true user=registry volume=social-data-x20 image=sha256:38a26002de2e7fe6fe3f9d0ab23414c0c1719ead5167c93c022933f64d46c8d8
